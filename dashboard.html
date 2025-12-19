@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Student Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">StudentHub</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                
+          
+                 
+      <li><a href="login.html" onclick="logout()" class="btn-primary">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="dashboard-header">
+        <div class="container">
+            <h1>Student Management Dashboard</h1>
+            <p>Manage, search, and analyze student data</p>
+        </div>
+    </section>
+
+    <section class="dashboard-main">
+        <div class="container">
+            <!-- Analytics Section -->
+            <div class="analytics-section">
+                <h2>Analytics</h2>
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <div class="analytics-icon">👥</div>
+                        <div class="analytics-data">
+                            <h3 id="totalStudents">0</h3>
+                            <p>Total Students</p>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="analytics-icon">📊</div>
+                        <div class="analytics-data">
+                            <h3 id="averageScore">0</h3>
+                            <p>Average Score</p>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="analytics-icon">🏆</div>
+                        <div class="analytics-data">
+                            <h3 id="highestScore">0</h3>
+                            <p>Highest Score</p>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="analytics-icon">⭐</div>
+                        <div class="analytics-data">
+                            <h3 id="topStudent">-</h3>
+                            <p>Top Student</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Student Form -->
+            <div class="form-section">
+                <h2>Add New Student</h2>
+                <form id="studentForm" class="student-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentName">Name</label>
+                            <input type="text" id="studentName" name="name" placeholder="Enter student name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentEmail">Email</label>
+                            <input type="email" id="studentEmail" name="email" placeholder="Enter email address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentScore">Score</label>
+                            <input type="number" id="studentScore" name="score" placeholder="Enter score" min="0" max="100" required>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn-add" id="submitBtn">Add Student</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Search Section -->
+            <div class="search-section">
+                <h2>Search Students</h2>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search by name or email...">
+                    <button class="btn-clear" id="clearSearch">Clear</button>
+                </div>
+            </div>
+
+            <!-- Students Table -->
+            <div class="table-section">
+                <h2>Student Records</h2>
+                <div class="table-wrapper">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Score</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <tr>
+                                <td colspan="5" class="no-data">No students found. Add your first student above!</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Student Management Dashboard. Built with HTML, CSS & JavaScript.</p>
+        </div>
+    </footer>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
+
+
+<script>
+  if (localStorage.getItem("isLoggedIn") !== "true") {
+    window.location.href = "login.html"
+  }
+</script>
+
+
+
+
+<script>
+function logout() {
+  localStorage.removeItem("isLoggedIn")
+  window.location.href = "login.html"
+}
+</script>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
